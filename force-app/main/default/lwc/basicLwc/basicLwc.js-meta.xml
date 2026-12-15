@@ -3,7 +3,7 @@
     <apiVersion>68.0</apiVersion>
     <isExposed>true</isExposed>
     <targets>
-        <target>lightning_AppPage</target>
-        <target>lightning_HomePage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
     </targets>
 </LightningComponentBundle>
