@@ -1,3 +1,6 @@
 <aura:component>
     <div> Test div deployment</div>
+    <div> Test div deployment Status</div>
+
+     <div> Test div deployment</div>
 </aura:component>
