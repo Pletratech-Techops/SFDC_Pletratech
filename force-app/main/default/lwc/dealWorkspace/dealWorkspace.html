@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Deal Workspace" icon-name="standard:opportunity">
+        <div class="slds-var-p-horizontal_medium">
+            <p class="slds-text-heading_small">{name}</p>
+            <p>
+                Stage: {stage} |
+                <lightning-formatted-number
+                    value={amount}
+                    format-style="currency"
+                    currency-code="USD">
+                </lightning-formatted-number>
+                | Close date:
+                <lightning-formatted-date-time value={closeDate}></lightning-formatted-date-time>
+            </p>
+        </div>
+    </lightning-card>
+</template>
