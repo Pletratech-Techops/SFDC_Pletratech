@@ -13,17 +13,24 @@
                 <lightning-formatted-date-time value={closeDate}></lightning-formatted-date-time>
             </p>
         </div>
-
+       
         <lightning-tabset class="slds-var-p-horizontal_medium">
-            <lightning-tab label="Products">
-                <p>Product search will go here.</p>
+            <lightning-tab label="Products" value="products" onactive={handleTabActive}>
+                <template lwc:if={isProductsTab}>
+                    <p>Product search will go here.</p>
+                </template>
             </lightning-tab>
-            <lightning-tab label="Quote">
-                <p>Quote lines will go here.</p>
+            <lightning-tab label="Quote" value="quote" onactive={handleTabActive}>
+                <template lwc:if={isQuoteTab}>
+                    <p>Quote lines will go here.</p>
+                </template>
             </lightning-tab>
-            <lightning-tab label="Sync">
-                <p>Invoice sync status will go here.</p>
+            <lightning-tab label="Sync" value="sync" onactive={handleTabActive}>
+                <template lwc:if={isSyncTab}>
+                    <p>Invoice sync status will go here.</p>
+                </template>
             </lightning-tab>
         </lightning-tabset>
+
     </lightning-card>
 </template>
