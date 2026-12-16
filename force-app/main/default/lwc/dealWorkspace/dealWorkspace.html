@@ -17,7 +17,7 @@
         <lightning-tabset class="slds-var-p-horizontal_medium">
             <lightning-tab label="Products" value="products" onactive={handleTabActive}>
                 <template lwc:if={isProductsTab}>
-                    <p>Product search will go here.</p>
+                    <c-deal-info-card deal-name={name} stage={stage}></c-deal-info-card>
                 </template>
             </lightning-tab>
             <lightning-tab label="Quote" value="quote" onactive={handleTabActive}>
