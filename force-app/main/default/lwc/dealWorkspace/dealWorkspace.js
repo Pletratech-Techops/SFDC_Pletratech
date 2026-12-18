@@ -10,6 +10,8 @@ const FIELDS = [NAME_FIELD, STAGE_FIELD, AMOUNT_FIELD, CLOSE_DATE_FIELD];
 export default class DealWorkspace extends LightningElement {
     @api recordId;
 
+    activeTab = 'products';
+
     @wire(getRecord, { recordId: '$recordId', fields: FIELDS })
     opportunity;
 
@@ -17,4 +19,12 @@ export default class DealWorkspace extends LightningElement {
     get stage()     { return getFieldValue(this.opportunity.data, STAGE_FIELD); }
     get amount()    { return getFieldValue(this.opportunity.data, AMOUNT_FIELD); }
     get closeDate() { return getFieldValue(this.opportunity.data, CLOSE_DATE_FIELD); }
+
+    handleTabActive(event) {
+        this.activeTab = event.target.value;
+    }
+
+    get isProductsTab() { return this.activeTab === 'products'; }
+    get isQuoteTab()    { return this.activeTab === 'quote'; }
+    get isSyncTab()     { return this.activeTab === 'sync'; }
 }
