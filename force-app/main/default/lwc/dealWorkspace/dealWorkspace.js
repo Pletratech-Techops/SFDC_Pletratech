@@ -27,4 +27,16 @@ export default class DealWorkspace extends LightningElement {
     get isProductsTab() { return this.activeTab === 'products'; }
     get isQuoteTab()    { return this.activeTab === 'quote'; }
     get isSyncTab()     { return this.activeTab === 'sync'; }
+
+    get isLoading() {
+        return !this.opportunity.data && !this.opportunity.error;
+    }
+
+    get hasError() {
+        return !!this.opportunity.error;
+    }
+
+    get errorMessage() {
+        return this.opportunity.error?.body?.message ?? 'Something went wrong. Please refresh the page.';
+    }
 }

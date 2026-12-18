@@ -1,37 +1,47 @@
 <template>
     <lightning-card title="Deal Workspace" icon-name="standard:opportunity">
-        <div class="slds-var-p-horizontal_medium">
-            <p class="slds-text-heading_small">{name}</p>
-            <p>
-                Stage: {stage} |
-                <lightning-formatted-number
-                    value={amount}
-                    format-style="currency"
-                    currency-code="USD">
-                </lightning-formatted-number>
-                | Close date:
-                <lightning-formatted-date-time value={closeDate}></lightning-formatted-date-time>
-            </p>
-        </div>
-       
-        <lightning-tabset class="slds-var-p-horizontal_medium">
-            <lightning-tab label="Products" value="products" onactive={handleTabActive}>
-                <template lwc:if={isProductsTab}>
-                    <p>Products tab is open</p>
-                    <c-deal-info-card deal-name={name} stage={stage}></c-deal-info-card>
-                </template>
-            </lightning-tab>
-            <lightning-tab label="Quote" value="quote" onactive={handleTabActive}>
-                <template lwc:if={isQuoteTab}>
-                    <p>Quote lines will go here.</p>
-                </template>
-            </lightning-tab>
-            <lightning-tab label="Sync" value="sync" onactive={handleTabActive}>
-                <template lwc:if={isSyncTab}>
-                    <p>Invoice sync status will go here.</p>
-                </template>
-            </lightning-tab>
-        </lightning-tabset>
+
+        <template lwc:if={isLoading}>
+            <lightning-spinner alternative-text="Loading deal"></lightning-spinner>
+        </template>
+
+        <template lwc:elseif={hasError}>
+            <p class="slds-var-p-horizontal_medium slds-text-color_error">{errorMessage}</p>
+        </template>
+
+        <template lwc:else>
+            <div class="slds-var-p-horizontal_medium">
+                <p class="slds-text-heading_small">{name}</p>
+                <p>
+                    Stage: {stage} |
+                    <lightning-formatted-number
+                        value={amount}
+                        format-style="currency"
+                        currency-code="USD">
+                    </lightning-formatted-number>
+                    | Close date:
+                    <lightning-formatted-date-time value={closeDate}></lightning-formatted-date-time>
+                </p>
+            </div>
+
+            <lightning-tabset class="slds-var-p-horizontal_medium">
+                <lightning-tab label="Products" value="products" onactive={handleTabActive}>
+                    <template lwc:if={isProductsTab}>
+                        <c-deal-info-card deal-name={name} stage={stage}></c-deal-info-card>
+                    </template>
+                </lightning-tab>
+                <lightning-tab label="Quote" value="quote" onactive={handleTabActive}>
+                    <template lwc:if={isQuoteTab}>
+                        <p>Quote lines will go here.</p>
+                    </template>
+                </lightning-tab>
+                <lightning-tab label="Sync" value="sync" onactive={handleTabActive}>
+                    <template lwc:if={isSyncTab}>
+                        <p>Invoice sync status will go here.</p>
+                    </template>
+                </lightning-tab>
+            </lightning-tabset>
+        </template>
 
     </lightning-card>
 </template>
