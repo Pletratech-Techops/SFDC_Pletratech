@@ -1,0 +1,19 @@
+<template>
+    <template lwc:if={isLoading}>
+        <lightning-spinner alternative-text="Loading products"></lightning-spinner>
+    </template>
+    <template lwc:elseif={hasError}>
+        <p class="slds-text-color_error">{errorMessage}</p>
+    </template>
+    <template lwc:elseif={isEmpty}>
+        <p>No products added to this deal yet.</p>
+    </template>
+    <template lwc:else>
+        <lightning-datatable
+            key-field="Id"
+            data={products.data}
+            columns={columns}
+            hide-checkbox-column>
+        </lightning-datatable>
+    </template>
+</template>
