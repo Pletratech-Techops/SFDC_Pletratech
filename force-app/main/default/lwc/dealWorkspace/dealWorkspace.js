@@ -39,4 +39,8 @@ export default class DealWorkspace extends LightningElement {
     get errorMessage() {
         return this.opportunity.error?.body?.message ?? 'Something went wrong. Please refresh the page.';
     }
+
+    handleNoteChange(event) {
+        this.quoteNote = event.target.value;
+    }
 }
