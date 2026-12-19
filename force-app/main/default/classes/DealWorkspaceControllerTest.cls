@@ -61,4 +61,23 @@ private class DealWorkspaceControllerTest {
 
         Assert.areEqual(0, result.size(), 'Expected no product lines');
     }
+
+    @isTest
+    static void getQuotes_returnsQuotesForOpportunity() {
+        Opportunity opp = [SELECT Id FROM Opportunity WHERE Name = 'Test Deal' LIMIT 1];
+        insert new Quote(Name = 'Test Quote', OpportunityId = opp.Id);
+
+        List<Quote> result = DealWorkspaceController.getQuotes(opp.Id);
+
+        Assert.areEqual(1, result.size(), 'Expected one quote');
+        Assert.areEqual('Test Quote', result[0].Name, 'Quote name should match');
+    }
+
+    @isTest
+    static void getQuotes_returnsEmptyWhenNone() {
+        Opportunity opp = [SELECT Id FROM Opportunity WHERE Name = 'Empty Deal' LIMIT 1];
+
+        Assert.areEqual(0, DealWorkspaceController.getQuotes(opp.Id).size(), 'Expected no quotes');
+    }
+
 }

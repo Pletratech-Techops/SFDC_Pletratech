@@ -32,7 +32,12 @@
                 </lightning-tab>
                 <lightning-tab label="Quote" value="quote" onactive={handleTabActive}>
                     <template lwc:if={isQuoteTab}>
-                        <p>Quote lines will go here.</p>
+                        <c-deal-quotes opportunity-id={recordId}></c-deal-quotes>
+                        <lightning-textarea
+                            label="Quote note"
+                            value={quoteNote}
+                            onchange={handleNoteChange}>
+                        </lightning-textarea>
                     </template>
                 </lightning-tab>
                 <lightning-tab label="Sync" value="sync" onactive={handleTabActive}>
