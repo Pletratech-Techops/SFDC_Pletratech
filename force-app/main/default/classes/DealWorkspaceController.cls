@@ -11,4 +11,16 @@ public with sharing class DealWorkspaceController {
             LIMIT 100
         ];
     }
+
+        @AuraEnabled(cacheable=true)
+        public static List<Quote> getQuotes(Id opportunityId) {
+            return [
+                SELECT Id, Name, QuoteNumber, Status, GrandTotal, ExpirationDate
+                FROM Quote
+                WHERE OpportunityId = :opportunityId
+                WITH USER_MODE
+                ORDER BY CreatedDate DESC
+                LIMIT 50
+            ];
+        }
 }
